@@ -10,6 +10,8 @@
 #   1. Install Homebrew:  https://brew.sh
 #   2. Install Ruby + gosu's runtime libs and gems:
 #        brew install ruby sdl2
+#        echo 'export PATH="/opt/homebrew/opt/ruby/bin:$PATH"' >> ~/.zshrc
+#        source ~/.zshrc
 #        gem install gosu gosu_more_drawables
 #      (Use the Homebrew Ruby; recent macOS no longer ships a usable system Ruby.)
 #
@@ -17,7 +19,7 @@
 #        chmod +x build_macos.sh
 #        ./build_macos.sh
 #        open dist/BoomOnline.app
-#
+#        dist/BoomOnline.app/Contents/MacOS/BoomOnline (DEBUG version)
 # NOTE ON "STANDALONE": this bundle still relies on a Ruby + gosu being installed
 # on the target Mac (it is not a fully static binary). For a single, dependency-free
 # binary, build with Tebako instead (https://github.com/tebako/tebako) and drop the
