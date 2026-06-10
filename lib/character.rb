@@ -41,7 +41,10 @@ class Character
     attr_reader :symbols
 
     def initialize
-        @symbols = {
+        # Built once and shared: the symbol images never change, and this table
+        # used to be rebuilt from disk on every frame via Character.new (e.g. the
+        # boss life counter), which was a major source of slowdown.
+        @symbols = (@@symbols ||= {
             "small_1" => Gosu::Image.new(DEFAULT_SMALL_1_IMG_PATH    , :tileable => true),
             "small_2" => Gosu::Image.new(DEFAULT_SMALL_2_IMG_PATH    , :tileable => true),
             "small_3" => Gosu::Image.new(DEFAULT_SMALL_3_IMG_PATH    , :tileable => true),
@@ -79,7 +82,7 @@ class Character
             "w"       => Gosu::Image.new(DEFAULT_W_IMG_PATH          , :tileable => true),
             ":"       => Gosu::Image.new(DEFAULT_COLON_IMG_PATH      , :tileable => true),
             "!"       => Gosu::Image.new(DEFAULT_EXCLAMATION_IMG_PATH, :tileable => true)
-        }
+        })
     end
 
     # returns "start!!" word

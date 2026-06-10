@@ -1,5 +1,6 @@
 require_relative 'player'
 require_relative 'sound'
+require_relative 'assets'
 
 DEFAULT_TIME_TO_EXPLODE             = 3_000     # 3 seconds
 DEFAULT_TIME_TO_FINISH_EXPLODING    = 1_000     # 1 second
@@ -14,8 +15,8 @@ class Boom
         @x, @y              = x, y
         @images             = [
             player.boom_image                                             , # normal boom before explode
-            Gosu::Image.new(DEFAULT_EXPLODE_H_IMG_PATH, :tileable => true), # image of boom exploding in horizontal direction
-            Gosu::Image.new(DEFAULT_EXPLODE_V_IMG_PATH, :tileable => true)  # image of boom exploding in vertical   direction
+            Assets.image(DEFAULT_EXPLODE_H_IMG_PATH), # image of boom exploding in horizontal direction
+            Assets.image(DEFAULT_EXPLODE_V_IMG_PATH)  # image of boom exploding in vertical   direction
         ]
         @curr_imgages       = [@images[0]]
         @state              = 0                     # 0: normal state ; 1: exploding state

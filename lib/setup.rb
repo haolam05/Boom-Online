@@ -2,6 +2,7 @@ require_relative 'player'
 require_relative 'map'
 require_relative 'character'
 require_relative 'player_item'
+require_relative 'assets'
 
 DEFAULT_SCREEN_WIDTH      = 1000
 DEFAULT_SCREEN_HEIGHT     = 1000
@@ -65,8 +66,8 @@ class SetUp
         @players[1].curr_boom_quantity = 1
 
         ### set speed
-        @players[0].speed = 1
-        @players[1].speed = 1
+        @players[0].speed = 2
+        @players[1].speed = 2
 
         ### set item keys
         @players[0].life_key        = Gosu::KbN              ; @players[0].items[Gosu::KbN]              = PlayerItem.new("life", "./images/items/life.png")                       ; @players[0].items_quantity[Gosu::KbN]              = 1
@@ -203,7 +204,7 @@ class SetUp
         
         player_colors.each_with_index do |player_color, i|
             Gosu.draw_rect(x, y, DEFAULT_TILE_WIDTH, DEFAULT_TILE_WIDTH, i.even? ? Gosu::Color::CYAN : Gosu::Color::YELLOW)
-            player = Gosu::Image.new("./images/characters/#{player_color}.png", :tileable => true)
+            player = Assets.image("./images/characters/#{player_color}.png")
             player.draw(x, y, 0)
             @player_positions[[x, x + DEFAULT_TILE_WIDTH, y, y + DEFAULT_TILE_HEIGHT]] = [player, player_color]
             x += DEFAULT_TILE_WIDTH
@@ -226,7 +227,7 @@ class SetUp
             
             background_color = background_color == Gosu::Color::CYAN ? Gosu::Color::YELLOW : Gosu::Color::CYAN
             Gosu.draw_rect(x, y, DEFAULT_TILE_WIDTH, DEFAULT_TILE_WIDTH, background_color)
-            boom = Gosu::Image.new("./images/booms/#{boom}", :tileable => true)
+            boom = Assets.image("./images/booms/#{boom}")
             boom.draw(x, y, 0)
             @boom_positions[[x, x + DEFAULT_TILE_WIDTH, y, y + DEFAULT_TILE_HEIGHT]] = boom
             x += DEFAULT_TILE_WIDTH
@@ -241,24 +242,24 @@ class SetUp
 
         # display player keys
         keys        = Dir.entries("./images/keyboard").select { |filename| filename.include?("png") && filename.start_with?("player#{n}")}
-        total_width = keys.map { |key| Gosu::Image.new("./images/keyboard/#{key}", :tileable => true).width }.sum
+        total_width = keys.map { |key| Assets.image("./images/keyboard/#{key}").width }.sum
         x           = (@screen_w - total_width) / 2 - DEFAULT_TILE_WIDTH
         y          += (2 * DEFAULT_TILE_HEIGHT)
 
         keys.each do |key|
-            img = Gosu::Image.new("./images/keyboard/#{key}", :tileable => true)
+            img = Assets.image("./images/keyboard/#{key}")
             img.draw(x, y, 0)
             x += img.width + DEFAULT_TILE_WIDTH
         end
 
         x  = (@screen_w - total_width) / 2 - DEFAULT_TILE_WIDTH
         y += DEFAULT_TILE_HEIGHT
-        Gosu::Image.new("./images/booms/0.png", :tileable => true).draw(x, y, 0)
+        Assets.image("./images/booms/0.png").draw(x, y, 0)
 
-        x += Gosu::Image.new("./images/keyboard/player#{n}_boom_key.png", :tileable => true).width + DEFAULT_TILE_WIDTH
+        x += Assets.image("./images/keyboard/player#{n}_boom_key.png").width + DEFAULT_TILE_WIDTH
         keys = Dir.entries("./images/items/player_items").select { |filename| filename.include?("png") }
         keys.each do |key|
-            Gosu::Image.new("./images/items/player_items/#{key}", :tileable => true).draw(x, y, 0)
+            Assets.image("./images/items/player_items/#{key}").draw(x, y, 0)
             x += DEFAULT_TILE_WIDTH
         end
 
@@ -274,7 +275,7 @@ class SetUp
     # draws the summary page based on earlier options picked by user
     def draw_summary
         # Draw "VS" and "Start"
-        Gosu::Image.new("./images/keyboard/VS.png", :tileable => true).draw(0, 0, 0)
+        Assets.image("./images/keyboard/VS.png").draw(0, 0, 0)
         m = "START "
         x = @screen_w - @font.text_width(m)
         y = @screen_h
@@ -297,8 +298,8 @@ class SetUp
             @player2_boom.draw(x, y, 0)
 
             # Draw boss
-            boss  = Gosu::Image.new("./images/boss/pirate_boss.png", :tileable => true)
-            slave = Gosu::Image.new("./images/boss/pirate_slave.png", :tileable => true)
+            boss  = Assets.image("./images/boss/pirate_boss.png")
+            slave = Assets.image("./images/boss/pirate_slave.png")
             x  = @screen_w - DEFAULT_TILE_WIDTH - boss.width - slave.width
             y  = (@screen_h / 4) * 3
             boss.draw(x, y, 0)
@@ -323,8 +324,8 @@ class SetUp
     # draw the pause/resume button based on current state
     def draw_pause_button
         case @setup_state
-        when "start_game" ; pause_button = Gosu::Image.new("./images/others/play_button.png" , :tileable => true)
-        when "pause"      ; pause_button = Gosu::Image.new("./images/others/pause_button.png", :tileable => true)
+        when "start_game" ; pause_button = Assets.image("./images/others/play_button.png")
+        when "pause"      ; pause_button = Assets.image("./images/others/pause_button.png")
         end
 
         x1, y1 = @screen_w - DEFAULT_TILE_WIDTH, @screen_h ; x2, y2 = x1 + pause_button.width, y1 + pause_button.height ; pause_button.draw(x1, y1, 0)

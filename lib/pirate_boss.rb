@@ -1,5 +1,6 @@
 require_relative 'pirate'
 require_relative 'character'
+require_relative 'assets'
 
 DEFAULT_PIRATE_BOSS_IMG_PATH         = "./images/boss/pirate_boss.png"
 DEFAULT_BIG_BUBBLE_IMG_PATH          = "./images/boss/big_bubble.png"
@@ -40,9 +41,9 @@ class PirateBoss < Pirate
         )
         super(x, y, speed, direction, chasing_speed)
 
-        @normal_image        = Gosu::Image.new(DEFAULT_PIRATE_BOSS_IMG_PATH, :tileable => true)
-        @bubble_image        = Gosu::Image.new(DEFAULT_BIG_BUBBLE_IMG_PATH , :tileable => true)
-        @boom_image          = Gosu::Image.new(DEFAULT_BOOM_IMG_PATH       , :tileable => true)
+        @normal_image        = Assets.image(DEFAULT_PIRATE_BOSS_IMG_PATH)
+        @bubble_image        = Assets.image(DEFAULT_BIG_BUBBLE_IMG_PATH)
+        @boom_image          = Assets.image(DEFAULT_BOOM_IMG_PATH)
         @players             = players
         @got_boom            = false
         @booms               = []
@@ -50,6 +51,7 @@ class PirateBoss < Pirate
         @boom_length         = boom_length
         @time_gap            = time_gap
         @attack_types        = attack_types
+        @symbols             = Character.new.symbols
     end
 
     # plants boom(s) based on attack type
@@ -117,7 +119,7 @@ private
     # draw the number of lives remaining above pirate boss head
     def draw_life_count
         x, y = @x, @y - DEFAULT_TILE_HEIGHT
-        "#{@life_count}".each_char { |char| Character.new.symbols[char].draw(x, y, 0) ; x += DEFAULT_TILE_WIDTH }
+        "#{@life_count}".each_char { |char| @symbols[char].draw(x, y, 0) ; x += DEFAULT_TILE_WIDTH }
     end
 
     # set the dying state for this pirate boss

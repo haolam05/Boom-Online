@@ -1,4 +1,5 @@
 require_relative 'player'                   ; require_relative 'obstacle'                 ; require_relative 'map_item'
+require_relative 'assets'
 require_relative 'pirate_boss_map_level_1'  ; require_relative 'pirate_boss_map_level_2'  ; require_relative 'pirate_boss_map_level_3'  ; require_relative 'pirate_boss_map_level_4'
 require_relative 'pirate_boss_map_level_5'  ; require_relative 'pirate_boss_map_level_6'  ; require_relative 'pirate_boss_map_level_7'  ; require_relative 'pirate_boss_map_level_8'
 require_relative 'pirate_boss_map_level_9'  ; require_relative 'pirate_boss_map_level_10' ; require_relative 'pirate_boss_map_level_11' ; require_relative 'pirate_boss_map_level_12'
@@ -32,7 +33,7 @@ class Map
         @screen_w, @screen_h = screen_w, screen_h
         @tile_w, @tile_h     = tile_w, tile_h
         @players             = players
-        @background_img      = Gosu::Image.new(DEFAULT_BACKGROUND_IMG_PATH, :tileable => true)
+        @background_img      = Assets.image(DEFAULT_BACKGROUND_IMG_PATH)
         @level               = level
         @allowed_retries     = allowed_retries
         @obstacles, @empty_positions, @opponent_players, @map_items = [], [], [], []

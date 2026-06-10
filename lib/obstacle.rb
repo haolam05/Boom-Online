@@ -1,3 +1,5 @@
+require_relative 'assets'
+
 DEFAULT_IRREMOVABLE_IMG_PATH = "./images/obstacles/irremovable.png"
 DEFAULT_REMOVABLE_IMG_PATH   = "./images/obstacles/removable.png"
 
@@ -8,8 +10,8 @@ class Obstacle
     def initialize(x, y, removable = false)
         @touch_boom        = false
         @x, @y, @removable = x, y, removable
-        @irremovable_img   = Gosu::Image.new(DEFAULT_IRREMOVABLE_IMG_PATH, :tileable => true)
-        @removable_img     = Gosu::Image.new(DEFAULT_REMOVABLE_IMG_PATH  , :tileable => true)
+        @irremovable_img   = Assets.image(DEFAULT_IRREMOVABLE_IMG_PATH)
+        @removable_img     = Assets.image(DEFAULT_REMOVABLE_IMG_PATH)
     end
 
     # returns width of obstacle

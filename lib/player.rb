@@ -1,6 +1,7 @@
 require_relative 'boom'
 require_relative 'player_item'
 require_relative 'character'
+require_relative 'assets'
 
 DEFAULT_DYING_BUBBLE_IMG    = "./images/characters/bubble.png"
 DEFAULT_DYING_STATE_1_TIME  = 3_000   # 3 seconds        ---> savable
@@ -12,7 +13,7 @@ class Player
                     :x, :y, :speed, :got_boom, :team_id, :normal_image, :boom_image, :curr_boom_quantity, :boom_length, :items, :items_quantity, :name, :booms
     
     def initialize
-        @bubble_image                   = Gosu::Image.new(DEFAULT_DYING_BUBBLE_IMG, :tileable => true)
+        @bubble_image                   = Assets.image(DEFAULT_DYING_BUBBLE_IMG)
         @l, @r, @u, @d, @b, @got_boom   = false, false, false, false, false, false
         @booms, @items, @items_quantity = [], {}, {}
         @curr_direction                 = nil
