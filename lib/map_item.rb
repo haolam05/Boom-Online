@@ -1,3 +1,5 @@
+require_relative 'assets'
+
 DEFAULT_EXTRA_BOOM_ITEM_IMG_PATH  = "./images/items/extra_boom.png"
 DEFAULT_SPEED_ITEM_IMG_PATH       = "./images/items/speed.png"
 DEFAULT_BOOM_LENGTH_ITEM_IMG_PATH = "./images/items/boom_length.png"
@@ -42,15 +44,15 @@ private
     # returns an array of map items images
     def get_image
         case @name
-        when "extra_boom"  ; Gosu::Image.new(DEFAULT_EXTRA_BOOM_ITEM_IMG_PATH , :tileable => true)
-        when "speed"       ; Gosu::Image.new(DEFAULT_SPEED_ITEM_IMG_PATH      , :tileable => true)
-        when "boom_length" ; Gosu::Image.new(DEFAULT_BOOM_LENGTH_ITEM_IMG_PATH, :tileable => true)
-        when "items_radar" ; Gosu::Image.new(DEFAULT_ITEMS_RADAR_IMG_PATH     , :tileable => true)
-        when "booms_radar" ; Gosu::Image.new(DEFAULT_BOOMS_RADAR_IMG_PATH     , :tileable => true)
-        when "dart"        ; Gosu::Image.new(DEFAULT_DART_IMG_PATH            , :tileable => true)
-        when "life"        ; Gosu::Image.new(DEFAULT_LIFE_ITEM_IMG_PATH       , :tileable => true)
-        when "boom_shield" ; Gosu::Image.new(DEFAULT_BOOM_SHIELD_ITEM_IMG_PATH, :tileable => true)
-        when "spring"      ; Gosu::Image.new(DEFAULT_SPRING_ITEM_IMG_PATH     , :tileable => true)
+        when "extra_boom"  ; Assets.image(DEFAULT_EXTRA_BOOM_ITEM_IMG_PATH)
+        when "speed"       ; Assets.image(DEFAULT_SPEED_ITEM_IMG_PATH)
+        when "boom_length" ; Assets.image(DEFAULT_BOOM_LENGTH_ITEM_IMG_PATH)
+        when "items_radar" ; Assets.image(DEFAULT_ITEMS_RADAR_IMG_PATH)
+        when "booms_radar" ; Assets.image(DEFAULT_BOOMS_RADAR_IMG_PATH)
+        when "dart"        ; Assets.image(DEFAULT_DART_IMG_PATH)
+        when "life"        ; Assets.image(DEFAULT_LIFE_ITEM_IMG_PATH)
+        when "boom_shield" ; Assets.image(DEFAULT_BOOM_SHIELD_ITEM_IMG_PATH)
+        when "spring"      ; Assets.image(DEFAULT_SPRING_ITEM_IMG_PATH)
         end
     end
 end

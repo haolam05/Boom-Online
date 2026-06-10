@@ -1,4 +1,5 @@
 require_relative 'player'
+require_relative 'assets'
 
 DEFAULT_BOOMS_RADAR_EFFECT_IMG_PATH = "./images/items/booms_radar_effect.png"
 DEFAULT_DART_FLYING_LEFT_IMG_PATH   = "./images/items/dart_left.png"
@@ -14,7 +15,7 @@ class PlayerItem
         @is_activate        = false
         @default_use_time   = time
         @name               = name
-        @image              = Gosu::Image.new(img_path, :tileable => true)
+        @image              = Assets.image(img_path)
         @arc_pct            = (0..10).to_a.map { |i| i / 10.0 }
         @curr_arc_pct       = 0
         @color_map          =   {
@@ -92,10 +93,10 @@ private
             x, y = @curr_dart_position
 
             case @dart_direction
-            when "l" ; x -= width  ; dart_img = Gosu::Image.new(DEFAULT_DART_FLYING_LEFT_IMG_PATH , :tileable => true)
-            when "r" ; x += width  ; dart_img = Gosu::Image.new(DEFAULT_DART_FLYING_RIGHT_IMG_PATH, :tileable => true)
-            when "u" ; y -= height ; dart_img = Gosu::Image.new(DEFAULT_DART_FLYING_UP_IMG_PATH   , :tileable => true)
-            when "d" ; y += height ; dart_img = Gosu::Image.new(DEFAULT_DART_FLYING_DOWN_IMG_PATH , :tileable => true)
+            when "l" ; x -= width  ; dart_img = Assets.image(DEFAULT_DART_FLYING_LEFT_IMG_PATH)
+            when "r" ; x += width  ; dart_img = Assets.image(DEFAULT_DART_FLYING_RIGHT_IMG_PATH)
+            when "u" ; y -= height ; dart_img = Assets.image(DEFAULT_DART_FLYING_UP_IMG_PATH)
+            when "d" ; y += height ; dart_img = Assets.image(DEFAULT_DART_FLYING_DOWN_IMG_PATH)
             end
 
             # check all booms on the map(including boss booms), and explode them immediately if dart touches the boom
@@ -133,7 +134,7 @@ private
 
     # draws the exploding path of all booms when it is planted(prior to exploding)
     def draw_booms_radar_effect(players, map)
-        radar_img = Gosu::Image.new(DEFAULT_BOOMS_RADAR_EFFECT_IMG_PATH, :tileable => true)
+        radar_img = Assets.image(DEFAULT_BOOMS_RADAR_EFFECT_IMG_PATH)
 
         players.each do |player|
             player.booms.each do |boom|

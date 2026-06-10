@@ -1,5 +1,6 @@
 require_relative 'pirate_boss_map'
 require_relative 'pirate_boss_map_level_9'
+require_relative 'assets'
 
 class PirateBossMapLevel16 < PirateBossMap
     # draws level 16 map
@@ -19,8 +20,8 @@ class PirateBossMapLevel16 < PirateBossMap
                 5_000                                                                                   # time_gap bw attacks
             )
             
-        @map.opponent_players.first.normal_image = Gosu::Image.new("./images/boss/piggy_100.png"     , :tileable => true)
-        @map.opponent_players.first.boom_image   = Gosu::Image.new("./images/boss/piggy_100_boom.png", :tileable => true)
+        @map.opponent_players.first.normal_image = Assets.image("./images/boss/piggy_100.png")
+        @map.opponent_players.first.boom_image   = Assets.image("./images/boss/piggy_100_boom.png")
         @map.summon_boss = true
         @map.generate_empty_positions
 
@@ -32,20 +33,20 @@ class PirateBossMapLevel16 < PirateBossMap
     def generate_level_16_moves
         if @map.opponent_players.first
             if    @map.opponent_players.first.life_count >= 80
-                @map.opponent_players.first.normal_image = Gosu::Image.new("./images/boss/piggy_100.png"     , :tileable => true)
-                @map.opponent_players.first.boom_image   = Gosu::Image.new("./images/boss/piggy_100_boom.png", :tileable => true)
+                @map.opponent_players.first.normal_image = Assets.image("./images/boss/piggy_100.png")
+                @map.opponent_players.first.boom_image   = Assets.image("./images/boss/piggy_100_boom.png")
             elsif @map.opponent_players.first.life_count >= 60
-                @map.opponent_players.first.normal_image = Gosu::Image.new("./images/boss/piggy_80.png"     , :tileable => true)
-                @map.opponent_players.first.boom_image   = Gosu::Image.new("./images/boss/piggy_80_boom.png", :tileable => true)
+                @map.opponent_players.first.normal_image = Assets.image("./images/boss/piggy_80.png")
+                @map.opponent_players.first.boom_image   = Assets.image("./images/boss/piggy_80_boom.png")
             elsif @map.opponent_players.first.life_count >= 40
-                @map.opponent_players.first.normal_image = Gosu::Image.new("./images/boss/piggy_60.png"     , :tileable => true)
-                @map.opponent_players.first.boom_image   = Gosu::Image.new("./images/boss/piggy_60_boom.png", :tileable => true)
+                @map.opponent_players.first.normal_image = Assets.image("./images/boss/piggy_60.png")
+                @map.opponent_players.first.boom_image   = Assets.image("./images/boss/piggy_60_boom.png")
             elsif @map.opponent_players.first.life_count >= 20
-                @map.opponent_players.first.normal_image = Gosu::Image.new("./images/boss/piggy_40.png"     , :tileable => true)
-                @map.opponent_players.first.boom_image   = Gosu::Image.new("./images/boss/piggy_40_boom.png", :tileable => true)
+                @map.opponent_players.first.normal_image = Assets.image("./images/boss/piggy_40.png")
+                @map.opponent_players.first.boom_image   = Assets.image("./images/boss/piggy_40_boom.png")
             elsif @map.opponent_players.first.life_count >= 0
-                @map.opponent_players.first.normal_image = Gosu::Image.new("./images/boss/piggy_20.png"     , :tileable => true)
-                @map.opponent_players.first.boom_image   = Gosu::Image.new("./images/boss/piggy_20_boom.png", :tileable => true)
+                @map.opponent_players.first.normal_image = Assets.image("./images/boss/piggy_20.png")
+                @map.opponent_players.first.boom_image   = Assets.image("./images/boss/piggy_20_boom.png")
             end
         end
 

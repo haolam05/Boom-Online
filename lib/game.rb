@@ -9,11 +9,34 @@ class GameWindow < Gosu::Window
   attr_reader :map
   
   def initialize
-    super DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT, fullscreen: true
+    super DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT, fullscreen: use_fullscreen?
     self.caption = DEFAULT_SCREEN_CAPTION
     @game        = SetUp.new(self)
     @audio       = Sound.new
     @bg_song     = @audio.background
+  end
+
+  # Fullscreen by default, but run windowed inside Remote Desktop / VM sessions:
+  # there is no GPU there, so Gosu falls back to software rendering and presenting
+  # a fullscreen frame over RDP is several times slower than a window. Force a mode
+  # with the BOOM_WINDOWED / BOOM_FULLSCREEN environment variables.
+  def use_fullscreen?
+    return false if ENV["BOOM_WINDOWED"]
+    return true  if ENV["BOOM_FULLSCREEN"]
+    !remote_session?
+  end
+
+  # returns true when running inside a Windows Remote Desktop session
+  def remote_session?
+    return true if ENV["SESSIONNAME"].to_s.downcase.start_with?("rdp")
+    return false unless Gem.win_platform?
+    require "fiddle"
+    get_system_metrics = Fiddle::Function.new(
+      Fiddle.dlopen("user32.dll")["GetSystemMetrics"], [Fiddle::TYPE_INT], Fiddle::TYPE_INT
+    )
+    get_system_metrics.call(0x1000) != 0   # SM_REMOTESESSION
+  rescue StandardError
+    false
   end
 
   # called once every {#update_interval} milliseconds --- update the following things on screen based on current states
@@ -392,5 +415,12 @@ private
   end
 end
 
-window = GameWindow.new
-window.show
+# When packaged into a standalone executable (e.g. with Ocran), the working
+# directory differs from the project root, so resolve asset paths (./images,
+# ./audio) relative to this file instead. Skip launching while the packager is
+# tracing dependencies at build time.
+unless defined?(Ocran) || ENV["OCRAN_BUILDING"]
+  Dir.chdir(File.expand_path("..", __dir__))
+  window = GameWindow.new
+  window.show
+end

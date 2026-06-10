@@ -1,3 +1,5 @@
+require_relative 'assets'
+
 DEFAULT_PIRATE_IMG_PATH  = "./images/boss/pirate_slave.png"
 DEFAULT_PIRATE_SPEED     = 1
 DEFAULT_PIRATE_DIRECTION = "l"
@@ -8,7 +10,7 @@ class Pirate
 
     def initialize(x, y, speed = DEFAULT_PIRATE_SPEED, direction = DEFAULT_PIRATE_DIRECTION, chasing_speed = DEFAULT_PIRATE_SPEED)
         @x, @y          = x, y
-        @normal_image   = Gosu::Image.new(DEFAULT_PIRATE_IMG_PATH, :tileable => true)
+        @normal_image   = Assets.image(DEFAULT_PIRATE_IMG_PATH)
         @speed          = speed
         @chasing_speed  = chasing_speed < speed ? speed : chasing_speed
         @chasing        = false

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -e
+RES="$(cd "$(dirname "$0")/../Resources" && pwd)"
+cd "$RES"
+exec ruby lib/game.rb
